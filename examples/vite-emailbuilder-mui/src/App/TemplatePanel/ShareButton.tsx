@@ -4,6 +4,7 @@ import { IosShareOutlined } from '@mui/icons-material';
 import { IconButton, Snackbar, Tooltip } from '@mui/material';
 
 import { useDocument } from '../../documents/editor/EditorContext';
+import { retagDraft } from '../../utils/draftStorage';
 
 export default function ShareButton() {
   const document = useDocument();
@@ -11,7 +12,11 @@ export default function ShareButton() {
 
   const onClick = async () => {
     const c = encodeURIComponent(JSON.stringify(document));
-    location.hash = `#code/${btoa(c)}`;
+    const hash = `#code/${btoa(c)}`;
+    location.hash = hash;
+    // Re-point any existing draft at the freshly shared URL so a refresh restores the same content
+    // instead of showing an "unsaved draft available" prompt for a now-mismatched source.
+    retagDraft(hash);
     setMessage('The URL was updated. Copy it to share your current template.');
   };
 
