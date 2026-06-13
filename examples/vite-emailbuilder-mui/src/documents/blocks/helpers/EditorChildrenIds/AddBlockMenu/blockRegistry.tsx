@@ -15,16 +15,21 @@ import {
 
 import { TEditorBlock } from '../../../../editor/core';
 
-type TButtonProps = {
+export interface BlockRegistryEntry {
+  id: string;
   label: string;
+  keywords: string[];
   icon: JSX.Element;
-  block: () => TEditorBlock;
-};
-export const BUTTONS: TButtonProps[] = [
+  createDefaultBlock: () => TEditorBlock;
+}
+
+export const BLOCK_REGISTRY: readonly BlockRegistryEntry[] = [
   {
+    id: 'Heading',
     label: 'Heading',
+    keywords: ['title', 'h1', 'h2', 'h3'],
     icon: <HMobiledataOutlined />,
-    block: () => ({
+    createDefaultBlock: () => ({
       type: 'Heading',
       data: {
         props: { text: 'Hello friend' },
@@ -35,9 +40,11 @@ export const BUTTONS: TButtonProps[] = [
     }),
   },
   {
+    id: 'Text',
     label: 'Text',
+    keywords: ['paragraph', 'body', 'copy'],
     icon: <NotesOutlined />,
-    block: () => ({
+    createDefaultBlock: () => ({
       type: 'Text',
       data: {
         props: { text: 'My new text block' },
@@ -48,11 +55,12 @@ export const BUTTONS: TButtonProps[] = [
       },
     }),
   },
-
   {
+    id: 'Button',
     label: 'Button',
+    keywords: ['cta', 'link', 'click'],
     icon: <SmartButtonOutlined />,
-    block: () => ({
+    createDefaultBlock: () => ({
       type: 'Button',
       data: {
         props: {
@@ -64,9 +72,11 @@ export const BUTTONS: TButtonProps[] = [
     }),
   },
   {
+    id: 'Image',
     label: 'Image',
+    keywords: ['photo', 'picture', 'img'],
     icon: <ImageOutlined />,
-    block: () => ({
+    createDefaultBlock: () => ({
       type: 'Image',
       data: {
         props: {
@@ -80,9 +90,11 @@ export const BUTTONS: TButtonProps[] = [
     }),
   },
   {
+    id: 'Avatar',
     label: 'Avatar',
+    keywords: ['profile', 'user', 'circle'],
     icon: <AccountCircleOutlined />,
-    block: () => ({
+    createDefaultBlock: () => ({
       type: 'Avatar',
       data: {
         props: {
@@ -94,9 +106,11 @@ export const BUTTONS: TButtonProps[] = [
     }),
   },
   {
+    id: 'Divider',
     label: 'Divider',
+    keywords: ['hr', 'line', 'separator', 'rule'],
     icon: <HorizontalRuleOutlined />,
-    block: () => ({
+    createDefaultBlock: () => ({
       type: 'Divider',
       data: {
         style: { padding: { top: 16, right: 0, bottom: 16, left: 0 } },
@@ -107,17 +121,21 @@ export const BUTTONS: TButtonProps[] = [
     }),
   },
   {
+    id: 'Spacer',
     label: 'Spacer',
+    keywords: ['gap', 'space', 'padding'],
     icon: <Crop32Outlined />,
-    block: () => ({
+    createDefaultBlock: () => ({
       type: 'Spacer',
       data: {},
     }),
   },
   {
+    id: 'Html',
     label: 'Html',
+    keywords: ['code', 'custom', 'raw'],
     icon: <HtmlOutlined />,
-    block: () => ({
+    createDefaultBlock: () => ({
       type: 'Html',
       data: {
         props: { contents: '<strong>Hello world</strong>' },
@@ -130,9 +148,11 @@ export const BUTTONS: TButtonProps[] = [
     }),
   },
   {
+    id: 'ColumnsContainer',
     label: 'Columns',
+    keywords: ['grid', 'multi-column', 'layout'],
     icon: <ViewColumnOutlined />,
-    block: () => ({
+    createDefaultBlock: () => ({
       type: 'ColumnsContainer',
       data: {
         props: {
@@ -145,16 +165,15 @@ export const BUTTONS: TButtonProps[] = [
     }),
   },
   {
+    id: 'Container',
     label: 'Container',
+    keywords: ['box', 'section', 'wrapper'],
     icon: <LibraryAddOutlined />,
-    block: () => ({
+    createDefaultBlock: () => ({
       type: 'Container',
       data: {
         style: { padding: { top: 16, bottom: 16, left: 24, right: 24 } },
       },
     }),
   },
-
-  // { label: 'ProgressBar', icon: <ProgressBarOutlined />, block: () => ({}) },
-  // { label: 'LoopContainer', icon: <ViewListOutlined />, block: () => ({}) },
 ];

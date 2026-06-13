@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 
 import { TEditorBlock } from '../../../../editor/core';
 
-import BlocksMenu from './BlocksMenu';
+import BlockPalette from './BlockPalette';
 import DividerButton from './DividerButton';
 import PlaceholderButton from './PlaceholderButton';
 
@@ -31,7 +31,7 @@ export default function AddBlockButton({ onSelect, placeholder }: Props) {
       <div ref={setButtonElement} style={{ position: 'relative' }}>
         {renderButton()}
       </div>
-      <BlocksMenu anchorEl={menuAnchorEl} setAnchorEl={setMenuAnchorEl} onSelect={onSelect} />
+      <BlockPalette anchorEl={menuAnchorEl} setAnchorEl={setMenuAnchorEl} onSelect={onSelect} />
     </>
   );
 }

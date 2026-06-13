@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(find examples/vite-emailbuilder-mui -path */node_modules/@usewaypoint/document-core* -type f -name *.d.ts)",
+      "Bash(find . -path */@usewaypoint/document-core* -name *.d.ts)",
+      "Bash(npm ls:*)"
+    ]
+  }
+}
