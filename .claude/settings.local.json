@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(grep -rl \"jest-dom\\\\|user-event\" package.json packages/*/package.json examples/*/package.json)",
+      "Bash(npm install:*)"
+    ]
+  }
+}

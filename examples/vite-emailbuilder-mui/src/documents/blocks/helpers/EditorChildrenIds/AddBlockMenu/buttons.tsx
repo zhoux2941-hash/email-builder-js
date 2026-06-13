@@ -15,12 +15,17 @@ import {
 
 import { TEditorBlock } from '../../../../editor/core';
 
-type TButtonProps = {
-  label: string;
-  icon: JSX.Element;
-  block: () => TEditorBlock;
+/**
+ * A single entry in the block palette, described by exactly three dimensions.
+ * Keep every block defined here (and only here) so the search / keyboard
+ * navigation in BlocksMenu never needs a parallel, hardcoded mapping.
+ */
+export type BlockMenuItem = {
+  label: string; // display name, shown in the palette and matched by search
+  icon: JSX.Element; // icon shown next to the name
+  block: () => TEditorBlock; // factory returning the block's default configuration
 };
-export const BUTTONS: TButtonProps[] = [
+export const BUTTONS: BlockMenuItem[] = [
   {
     label: 'Heading',
     icon: <HMobiledataOutlined />,
