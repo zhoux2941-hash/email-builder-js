@@ -14,12 +14,14 @@ import {
 import ToggleInspectorPanelButton from '../InspectorDrawer/ToggleInspectorPanelButton';
 import ToggleSamplesPanelButton from '../SamplesDrawer/ToggleSamplesPanelButton';
 
+import DraftRestoreBanner from './DraftRestoreBanner';
 import DownloadJson from './DownloadJson';
 import HtmlPanel from './HtmlPanel';
 import ImportJson from './ImportJson';
 import JsonPanel from './JsonPanel';
 import MainTabsGroup from './MainTabsGroup';
 import ShareButton from './ShareButton';
+import ClearDraftButton from './ClearDraftButton';
 
 export default function TemplatePanel() {
   const document = useDocument();
@@ -74,6 +76,7 @@ export default function TemplatePanel() {
 
   return (
     <>
+      <DraftRestoreBanner />
       <Stack
         sx={{
           height: 49,
@@ -110,6 +113,7 @@ export default function TemplatePanel() {
               </ToggleButton>
             </ToggleButtonGroup>
             <ShareButton />
+            <ClearDraftButton />
           </Stack>
         </Stack>
         <ToggleInspectorPanelButton />

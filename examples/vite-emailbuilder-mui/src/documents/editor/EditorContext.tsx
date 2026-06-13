@@ -3,6 +3,7 @@ import { create } from 'zustand';
 import getConfiguration from '../../getConfiguration';
 
 import { TEditorConfiguration } from './core';
+import { saveDraft, loadDraft, clearDraft, hasDraft } from './draft';
 
 type TValue = {
   document: TEditorConfiguration;
@@ -14,10 +15,29 @@ type TValue = {
 
   inspectorDrawerOpen: boolean;
   samplesDrawerOpen: boolean;
+
+  pendingDraftRestore: boolean;
 };
 
+// Determine initial state based on URL hash priority
+function getInitialState(): { document: TEditorConfiguration; pendingDraftRestore: boolean } {
+  const hash = window.location.hash;
+
+  // Priority 1: Explicit sample or code links - load them, never show draft prompt
+  if (hash.startsWith('#sample/') || hash.startsWith('#code/')) {
+    return { document: getConfiguration(hash), pendingDraftRestore: false };
+  }
+
+  // Priority 2: Empty/unknown hash - load default, but check if draft exists to offer restore
+  const hasExistingDraft = hasDraft();
+
+  return { document: getConfiguration(hash), pendingDraftRestore: hasExistingDraft };
+}
+
+const { document: initialDocument, pendingDraftRestore } = getInitialState();
+
 const editorStateStore = create<TValue>(() => ({
-  document: getConfiguration(window.location.hash),
+  document: initialDocument,
   selectedBlockId: null,
   selectedSidebarTab: 'styles',
   selectedMainTab: 'editor',
@@ -25,7 +45,21 @@ const editorStateStore = create<TValue>(() => ({
 
   inspectorDrawerOpen: true,
   samplesDrawerOpen: true,
+
+  pendingDraftRestore,
 }));
+
+// Auto-save draft on document changes (debounced)
+let saveTimeout: ReturnType<typeof setTimeout> | null = null;
+editorStateStore.subscribe((state, prevState) => {
+  if (state.document !== prevState.document) {
+    // Debounce saves to avoid excessive writes
+    if (saveTimeout) clearTimeout(saveTimeout);
+    saveTimeout = setTimeout(() => {
+      saveDraft(state.document);
+    }, 500);
+  }
+});
 
 export function useDocument() {
   return editorStateStore((s) => s.document);
@@ -59,6 +93,29 @@ export function useSamplesDrawerOpen() {
   return editorStateStore((s) => s.samplesDrawerOpen);
 }
 
+export function usePendingDraftRestore() {
+  return editorStateStore((s) => s.pendingDraftRestore);
+}
+
+export function dismissDraftRestore() {
+  // User chose to discard - clear the draft from storage, keep current document (default)
+  clearDraft();
+  return editorStateStore.setState({ pendingDraftRestore: false });
+}
+
+export function restoreDraft() {
+  // User chose to restore - load draft from storage and apply it
+  const draft = loadDraft();
+  if (draft) {
+    return editorStateStore.setState({
+      document: draft,
+      pendingDraftRestore: false,
+    });
+  }
+  // If draft somehow doesn't load, just dismiss the prompt
+  return editorStateStore.setState({ pendingDraftRestore: false });
+}
+
 export function setSelectedBlockId(selectedBlockId: TValue['selectedBlockId']) {
   const selectedSidebarTab = selectedBlockId === null ? 'styles' : 'block-configuration';
   const options: Partial<TValue> = {};
@@ -77,10 +134,13 @@ export function setSidebarTab(selectedSidebarTab: TValue['selectedSidebarTab']) 
 }
 
 export function resetDocument(document: TValue['document']) {
+  // Clear the draft when explicitly loading a new template (sample switch, import, etc.)
+  clearDraft();
   return editorStateStore.setState({
     document,
     selectedSidebarTab: 'styles',
     selectedBlockId: null,
+    pendingDraftRestore: false,
   });
 }
 
