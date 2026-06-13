@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx tsc:*)",
+      "Bash(npm install:*)",
+      "Bash(for d:*)",
+      "Bash(do echo:*)",
+      "Bash(node -e \"const p=require\\(''./$d/package.json''\\); console.log\\(''deps:'', JSON.stringify\\(p.dependencies||{}\\)\\); console.log\\(''build:'', \\(p.scripts||{}\\).build||''\\(none\\)''\\)\")",
+      "Bash(done)"
+    ]
+  }
+}
