@@ -1,11 +1,12 @@
 import { create } from 'zustand';
 
-import getConfiguration from '../../getConfiguration';
+import getConfiguration, { ConfigurationError } from '../../getConfiguration';
 
 import { TEditorConfiguration } from './core';
 
 type TValue = {
   document: TEditorConfiguration;
+  configurationError: ConfigurationError | null;
 
   selectedBlockId: string | null;
   selectedSidebarTab: 'block-configuration' | 'styles';
@@ -16,8 +17,11 @@ type TValue = {
   samplesDrawerOpen: boolean;
 };
 
+const initialConfig = getConfiguration(window.location.hash);
+
 const editorStateStore = create<TValue>(() => ({
-  document: getConfiguration(window.location.hash),
+  document: initialConfig.document,
+  configurationError: initialConfig.error,
   selectedBlockId: null,
   selectedSidebarTab: 'styles',
   selectedMainTab: 'editor',
@@ -29,6 +33,14 @@ const editorStateStore = create<TValue>(() => ({
 
 export function useDocument() {
   return editorStateStore((s) => s.document);
+}
+
+export function useConfigurationError() {
+  return editorStateStore((s) => s.configurationError);
+}
+
+export function dismissConfigurationError() {
+  return editorStateStore.setState({ configurationError: null });
 }
 
 export function useSelectedBlockId() {
@@ -79,6 +91,7 @@ export function setSidebarTab(selectedSidebarTab: TValue['selectedSidebarTab']) 
 export function resetDocument(document: TValue['document']) {
   return editorStateStore.setState({
     document,
+    configurationError: null,
     selectedSidebarTab: 'styles',
     selectedBlockId: null,
   });

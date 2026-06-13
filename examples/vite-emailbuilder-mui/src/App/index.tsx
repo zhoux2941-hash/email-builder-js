@@ -1,8 +1,13 @@
 import React from 'react';
 
-import { Stack, useTheme } from '@mui/material';
+import { Alert, Snackbar, Stack, useTheme } from '@mui/material';
 
-import { useInspectorDrawerOpen, useSamplesDrawerOpen } from '../documents/editor/EditorContext';
+import {
+  dismissConfigurationError,
+  useConfigurationError,
+  useInspectorDrawerOpen,
+  useSamplesDrawerOpen,
+} from '../documents/editor/EditorContext';
 
 import InspectorDrawer, { INSPECTOR_DRAWER_WIDTH } from './InspectorDrawer';
 import SamplesDrawer, { SAMPLES_DRAWER_WIDTH } from './SamplesDrawer';
@@ -19,6 +24,7 @@ function useDrawerTransition(cssProperty: 'margin-left' | 'margin-right', open: 
 export default function App() {
   const inspectorDrawerOpen = useInspectorDrawerOpen();
   const samplesDrawerOpen = useSamplesDrawerOpen();
+  const configurationError = useConfigurationError();
 
   const marginLeftTransition = useDrawerTransition('margin-left', samplesDrawerOpen);
   const marginRightTransition = useDrawerTransition('margin-right', inspectorDrawerOpen);
@@ -37,6 +43,17 @@ export default function App() {
       >
         <TemplatePanel />
       </Stack>
+
+      <Snackbar
+        anchorOrigin={{ vertical: 'top', horizontal: 'center' }}
+        open={configurationError !== null}
+        onClose={dismissConfigurationError}
+        autoHideDuration={8000}
+      >
+        <Alert severity="warning" onClose={dismissConfigurationError} variant="filled">
+          {configurationError?.message ?? 'Failed to load shared content.'}
+        </Alert>
+      </Snackbar>
     </>
   );
 }
