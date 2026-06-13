@@ -1,8 +1,8 @@
 import React from 'react';
 
-import { Stack, useTheme } from '@mui/material';
+import { Alert, Snackbar, Stack, useTheme } from '@mui/material';
 
-import { useInspectorDrawerOpen, useSamplesDrawerOpen } from '../documents/editor/EditorContext';
+import { dismissLoadError, useInspectorDrawerOpen, useLoadError, useSamplesDrawerOpen } from '../documents/editor/EditorContext';
 
 import InspectorDrawer, { INSPECTOR_DRAWER_WIDTH } from './InspectorDrawer';
 import SamplesDrawer, { SAMPLES_DRAWER_WIDTH } from './SamplesDrawer';
@@ -19,12 +19,22 @@ function useDrawerTransition(cssProperty: 'margin-left' | 'margin-right', open: 
 export default function App() {
   const inspectorDrawerOpen = useInspectorDrawerOpen();
   const samplesDrawerOpen = useSamplesDrawerOpen();
+  const loadError = useLoadError();
 
   const marginLeftTransition = useDrawerTransition('margin-left', samplesDrawerOpen);
   const marginRightTransition = useDrawerTransition('margin-right', inspectorDrawerOpen);
 
   return (
     <>
+      <Snackbar
+        anchorOrigin={{ vertical: 'top', horizontal: 'center' }}
+        open={loadError !== null}
+        onClose={dismissLoadError}
+      >
+        <Alert severity="error" onClose={dismissLoadError}>
+          {loadError}
+        </Alert>
+      </Snackbar>
       <InspectorDrawer />
       <SamplesDrawer />
 
