@@ -9,20 +9,28 @@ import { format } from 'prettier/standalone';
 hljs.registerLanguage('json', jsonHighlighter);
 hljs.registerLanguage('html', xmlHighlighter);
 
-export async function html(value: string): Promise<string> {
-  const prettyValue = await format(value, {
+export function formatHtml(value: string): Promise<string> {
+  return format(value, {
     parser: 'html',
     plugins: [prettierPluginHtml],
   });
-  return hljs.highlight(prettyValue, { language: 'html' }).value;
 }
 
-export async function json(value: string): Promise<string> {
-  const prettyValue = await format(value, {
+export function formatJson(value: string): Promise<string> {
+  return format(value, {
     parser: 'json',
     printWidth: 0,
     trailingComma: 'all',
     plugins: [prettierPluginBabel, prettierPluginEstree],
   });
+}
+
+export async function html(value: string): Promise<string> {
+  const prettyValue = await formatHtml(value);
+  return hljs.highlight(prettyValue, { language: 'html' }).value;
+}
+
+export async function json(value: string): Promise<string> {
+  const prettyValue = await formatJson(value);
   return hljs.highlight(prettyValue, { language: 'javascript' }).value;
 }

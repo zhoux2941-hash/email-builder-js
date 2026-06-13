@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(grep -rn \"renderToStaticMarkup\\\\|TEditorConfiguration\" node_modules/@usewaypoint/email-builder/dist/*.d.ts)",
+      "Bash(cd:*)"
+    ]
+  }
+}
